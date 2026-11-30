@@ -1,0 +1,24 @@
+{
+  "account_id": "ae97c44fcd31b9289a7455120d2698b2",
+  "repo": "worldcoin/simulator",
+  "workers": {
+    "simulator-prod": {
+      "production_branch": "main",
+      "root_directory": ".",
+      "path_includes": ["*"],
+      "build_caching_enabled": true,
+      "build_command": "pnpm run build:cloudflare",
+      "deploy_command": "pnpm run deploy:prod",
+      "preview": {
+        "enabled": true,
+        "command": "pnpm run upload:prod",
+        "branch_includes": ["*"],
+        "branch_excludes": ["main"]
+      },
+      "build_vars": {
+        "NODE_VERSION": "22",
+        "NEXT_PUBLIC_DEV_PORTAL_URL": "https://developer.world.org"
+      }
+    }
+  }
+}
