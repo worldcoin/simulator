@@ -1,0 +1,37 @@
+name: Configure Cloudflare Builds
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - cf-worker-config.json
+      - .github/workflows/cloudflare-config.yml
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Preview or apply the build configuration
+        type: choice
+        options:
+          - plan
+          - plan-and-apply
+        default: plan
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-config
+  cancel-in-progress: false
+
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reconcile simulator production and preview builds
+        uses: worldcoin/gh-actions-public/cf-worker-config@092a285f1421a643b0709ea360305b904e910aaf
+        with:
+          worker: simulator-prod
+          mode: ${{ inputs.mode || 'plan-and-apply' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
