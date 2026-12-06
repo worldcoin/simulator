@@ -4,6 +4,7 @@
   "workers": {
     "simulator-prod": {
       "production_branch": "main",
+      "build_token_uuid": "8d038ec1-a5a8-437c-86af-f783de464a5d",
       "root_directory": ".",
       "path_includes": ["*"],
       "build_caching_enabled": true,
